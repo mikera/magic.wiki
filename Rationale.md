@@ -20,6 +20,9 @@ But perhaps even more importantly, compatibility with Java provides a huge ecosy
 
 ## Functional programming
 
+The benefits of functional programming are widely understood, for additional reading see e.g.:
+* TODO
+
 ## Dynamic, Interactive Development
 
 We believe in the power of being able to interact directly with the running language environment. This eliminates the significant overhead edit/compile/run/test feedback loops, and facilitates very experimental, bottom up styles of software development.
@@ -41,9 +44,19 @@ At the same time, we want to maintain the *feel* of a dynamic language. Types sh
 ## Immutable Contexts
 
 Conceptually, this is the biggest innovation in Magic. In order to explain this we need to define a Context as follows:
+
 > A context is the complete set of symbolic definitions present in the current state of the programming environment, where these definitions give meaning to expressions in the syntax of the programming language.
 
+If we think about a Lisp expression such as `(foo 1 2)` it should be clear that this expression only has meaning if `foo` is defined. A context provides a set of such definition, so that symbols can be resolved and expressions can be evaluated. If a symbol is undefined, then evaluating such an expression naturally results in an error.
 
+Languages that are fully compiled at startup effectively just have one big context that doesn't change, containing all the statically compiled definitions. This is a good solution for compiling and distributing binary code to users, but it prevents us as developers from having the style of interactive development that we want, since we need to allow the user to create and change definitions at runtime (e.g. via the REPL) 
+
+It is possible for a dynamic language to store all symbolic definitions in a big mutable data structure, updating it as we go. This is effectively what Clojure does, via namespaces. Execution of individual forms then results in changes to the mutable environment. This presents a number of issues however:
+
+- It's a big blob of mutable global state. This is almost always a *bad idea*.
+- Reasoning about the environment is almost impossible, if definitions can change at any time. e.g. this makes features such as static type checking very hard (impossible?) to implement effectively
+- If you want to have different sub-environments (e.g. for jailed untrusted code), you can't let them access the global environment techniques.
+- It's easy to mess up your environment or pollute it with a bunch of unwanted definitions. Time to reboot....
 
 
 
