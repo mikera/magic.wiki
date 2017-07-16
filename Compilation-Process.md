@@ -29,6 +29,14 @@ Raw AST nodes are converted into semantic AST nodes by a recursive expansion pro
 
 Expansion in Magic uses Expansion Passing Style to allow extensible expansion methods to be developed (inspired by this paper: ftp://www.cs.indiana.edu/pub/techreports/TR195.pdf) 
 
+## Analyser
+
+Once nodes are fully expanded, they are *analysed* in the current context.
+
+Intention of analysis includes:
+- Resolving symbols in the current context (if available, otherwise a symbolic dependency is created)
+- Initial type analysis and type checking
+
 ## Optimiser
 
 Fully analysed AST nodes are optimised, taking advantage of:
