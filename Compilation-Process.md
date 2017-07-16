@@ -10,7 +10,7 @@ Each String containing Magic source code is parsed into a list of "Raw" AST [[No
 
 These raw nodes have not yet been fully analysed: in particular:
 - No macros / expanders will have been run
-- No analysis of symbols will have been performed - they are just Constant nodes containing symbols.
+- No analysis of symbols will have been performed - they are just Lookup nodes containing symbols.
 
 We don't currently parse into data structures for several reasons:
 - We want to attach source location directly to the AST nodes. 
@@ -19,7 +19,7 @@ We don't currently parse into data structures for several reasons:
 
 If you want to round-trip between code and data in true Lisp style, you still can, using:
 - `node.toForm()` to convert AST nodes to equivalent data structures
-- `Analyser.analyse(form)` to convert back into AST nodes
+- `Node.create(form)` to convert back into AST nodes
 
 ## Analyser
 
