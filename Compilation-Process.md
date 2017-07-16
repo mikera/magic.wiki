@@ -19,7 +19,7 @@ We don't currently parse into data structures for several reasons:
 
 If you want to round-trip between code and data in true Lisp style, you still can, using:
 - `node.toForm()` to convert AST nodes to equivalent data structures
-- `Node.create(form)` to convert back into AST nodes
+- `Node.toNode(form)` to convert back into AST nodes
 
 ## Analyser
 
