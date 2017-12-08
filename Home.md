@@ -5,4 +5,4 @@ It is inspired by and in many ways compatible with Clojure, however it is a comp
 * [[Rationale]]
 * [[Why Lisp]]
 * [[Compilation Process]]
-* [[Embedded Usage]]
+* [[Using Magic]]
